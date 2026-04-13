@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Stopwatch</title>
+ <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+ <main class="app">
+  <header class="header">
+   <div class="header-top">
+    <div>
+     <h1>Stopwatch</h1>
+     <p class="subtitle">Track elapsed time and save laps.</p>
+    </div>
+    <div class="header-actions">
+     <button id="themeToggleBtn" class="btn btn-secondary" aria-label="Toggle theme">Light</button>
+     <button id="fullscreenBtn" class="btn btn-secondary" aria-label="Toggle fullscreen">⛶</button>
+    </div>
+   </div>
+  </header>
+
+  <section class="stopwatch">
+   <div class="display-container">
+    <svg class="progress-circle" viewBox="0 0 120 120" width="120" height="120">
+     <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/>
+     <circle cx="60" cy="60" r="54" stroke="var(--primary)" stroke-width="6" fill="none" stroke-linecap="round"
+             stroke-dasharray="339.292" stroke-dashoffset="339.292" class="progress-bar"/>
+    </svg>
+    <div class="display" id="display">00:00:00</div>
+   </div>
+   <div class="controls">
+    <button id="startBtn" class="btn btn-primary">Start</button>
+    <button id="pauseBtn" class="btn" disabled>Pause</button>
+    <button id="lapBtn" class="btn" disabled>Lap</button>
+    <button id="resetBtn" class="btn" disabled>Reset</button>
+   </div>
+  </section>
+
+  <section class="laps">
+   <h2>Laps</h2>
+   <ol id="lapsList" class="laps-list" aria-live="polite" aria-label="Lap times"></ol>
+  </section>
+ </main>
+
+ <script src="script.js"></script>
+</body>
+</html>
